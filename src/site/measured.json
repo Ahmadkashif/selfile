@@ -1,0 +1,243 @@
+{
+ "customers": 200,
+ "practice": {
+  "answers": 9685,
+  "wrong": 0,
+  "boxes": 64600
+ },
+ "court": {
+  "answers": 9685,
+  "wrong": 0,
+  "boxes": 64600,
+  "on": "2027-01-01"
+ },
+ "unknown": 200,
+ "ways": 37,
+ "planted": 5845,
+ "named": 5845,
+ "wrongNotes": 0,
+ "faults": [
+  {
+   "name": "Section 3 box left empty: covenant",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 3 box left empty: broken",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 3 box left empty: conciliation",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 4, venue, left empty",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 5, neither has 90 days",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 5 ticked for me, section 1 says 2 months",
+   "from": "court",
+   "named": 134,
+   "planted": 134
+  },
+  {
+   "name": "Section 6.a, no box ticked",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 7.a, no box ticked",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "6.a, seven pieces of furniture on six lines",
+   "from": "court",
+   "named": 151,
+   "planted": 151
+  },
+  {
+   "name": "7.a, six debts on five lines",
+   "from": "court",
+   "named": 115,
+   "planted": 115
+  },
+  {
+   "name": "6.b, no party ticked for an item",
+   "from": "court",
+   "named": 116,
+   "planted": 116
+  },
+  {
+   "name": "6.b, an item with no value",
+   "from": "court",
+   "named": 116,
+   "planted": 116
+  },
+  {
+   "name": "6.b, \"as described below\" with nothing below",
+   "from": "court",
+   "named": 116,
+   "planted": 116
+  },
+  {
+   "name": "6.b left empty",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "7.b left empty",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "A retirement plan, with no word about a lawyer",
+   "from": "court",
+   "named": 101,
+   "planted": 101
+  },
+  {
+   "name": "Section 9 left empty",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 9, support with no reason",
+   "from": "court",
+   "named": 66,
+   "planted": 66
+  },
+  {
+   "name": "Section 9, support for neither party",
+   "from": "court",
+   "named": 66,
+   "planted": 66
+  },
+  {
+   "name": "Pregnant, and nothing about the parents",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Wrong type of case on the cover sheet",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Interpreter not marked",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Other party not described on the injunction",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Representing box left empty",
+   "from": "court",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Section 9 says nobody gets support, request C asks for it",
+   "from": "fit",
+   "named": 134,
+   "planted": 134
+  },
+  {
+   "name": "Section 9 gives support, request C is empty",
+   "from": "fit",
+   "named": 66,
+   "planted": 66
+  },
+  {
+   "name": "The same party gets support and pays it",
+   "from": "fit",
+   "named": 66,
+   "planted": 66
+  },
+  {
+   "name": "Property listed, request D empty",
+   "from": "fit",
+   "named": 151,
+   "planted": 151
+  },
+  {
+   "name": "Debts listed, request E empty",
+   "from": "fit",
+   "named": 115,
+   "planted": 115
+  },
+  {
+   "name": "6.a says there is property, none is listed",
+   "from": "fit",
+   "named": 151,
+   "planted": 151
+  },
+  {
+   "name": "7.a says there are debts, none is listed",
+   "from": "fit",
+   "named": 115,
+   "planted": 115
+  },
+  {
+   "name": "6.b says both some and none",
+   "from": "fit",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "7.b says both some and none",
+   "from": "fit",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Pregnant and not pregnant",
+   "from": "fit",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Separated before they married",
+   "from": "fit",
+   "named": 115,
+   "planted": 115
+  },
+  {
+   "name": "Married in the future",
+   "from": "fit",
+   "named": 200,
+   "planted": 200
+  },
+  {
+   "name": "Both parties ticked for one item",
+   "from": "fit",
+   "named": 151,
+   "planted": 151
+  }
+ ]
+}
