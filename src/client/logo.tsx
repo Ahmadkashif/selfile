@@ -1,0 +1,2 @@
+/** A box the customer ticked, with the copy it leaves behind. */
+export const Logo = () => <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="9" width="21" height="21" fill="#f4b8c7" /><rect x="3" y="3" width="21" height="21" fill="#fff" stroke="#27379b" strokeWidth="2.5" /><path d="M8 13.5l4 4.5 7.5-10" fill="none" stroke="#27379b" strokeWidth="3" /><path d="M25 19.5l1.5-2M18 28l-3-3.4" stroke="#c9607c" strokeWidth="2.5" /></svg>;

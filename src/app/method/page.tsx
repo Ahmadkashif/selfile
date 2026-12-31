@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { cite, formIds, sources } from "@/engine";
+import measured from "@/site/measured.json";
+import { longDay } from "@/site/day";
+import { Site } from "@/site/frame";
+export const metadata: Metadata = { title: "How we tested it", description: "What we filled in, how we read it back, the mistakes we planted, and what nobody has checked yet." };
+const n = (x: number) => x.toLocaleString("en-US");
+export default function Page() {
+  const { court, practice } = measured, part = (from: string) => measured.faults.filter((f) => f.from === from);
+  return <Site here="/method"><div className="wrap page"><h1>How we tested it</h1><p className="lead">Everyone in these tests is made up, and every mistake is one we planted. We have no papers that a real court turned away.</p>
+    <div className="prose"><h2>First on paper</h2><p>Before writing the program we worked out two customers by hand, from the words printed on the court&apos;s forms. For each answer we wrote down which box must be ticked. Then the program filled the court&apos;s own six PDFs. All 726 boxes and lines held what our paper said, and the empty ones were empty.</p>
+      <h2>Then {measured.customers} more customers</h2><p>One program made up {measured.customers} people, each with about 50 answers. Selfile filled their papers. Another program, written apart and working backwards, read every box in the finished PDFs and worked out what the person must have answered.</p></div>
+    <div className="scroll" tabIndex={0} role="region" aria-label="Papers read back"><table className="table"><thead><tr><th>Filled on</th><th className="num">Answers compared</th><th className="num">Boxes and lines read</th><th className="num">Different</th></tr></thead><tbody><tr><td>The court&apos;s own six PDFs, on our computer, {longDay(court.on)}</td><td className="num">{n(court.answers)}</td><td className="num">{n(court.boxes)}</td><td className="num">{court.wrong}</td></tr><tr><td>Our practice forms</td><td className="num">{n(practice.answers)}</td><td className="num">{n(practice.boxes)}</td><td className="num">{practice.wrong}</td></tr></tbody></table></div>
+    <div className="prose"><p>When the person said &ldquo;I don&apos;t know&rdquo;, nothing was written for that question, {measured.unknown} times out of {measured.unknown}.</p>
+      <h2>The forms we know</h2><p>We tested on these forms. We don&apos;t hand out copies of them. Your office saves them from the court&apos;s site.</p><ul>{formIds.map((f) => <li key={f}><a href={sources[f].link}>{sources[f].name.en}</a>, {cite(f)}</li>)}</ul>
+      <h2>Mistakes, against typing in the same PDFs</h2><p>The simple way is to open the court&apos;s PDF and type. We looked inside all six files. None of the 363 fields is required, none checks another, and ticking one box never clears its opposite. So a plain viewer says nothing about any mistake below.</p><p>We spoiled good sets in {measured.ways} ways, {n(measured.planted)} times in all. Selfile named {n(measured.named)}. On the {measured.customers} good sets it raised {measured.wrongNotes} notes that weren&apos;t true.</p></div>
+    <div className="two fault-tables">{([["court", "The form or its instructions ask for it"], ["fit", "Two answers don't fit together"]] as const).map(([k, t]) => <table className="table" key={k}><thead><tr><th>{t}</th><th className="num">Named</th></tr></thead><tbody>{part(k).map((f) => <tr key={f.name}><td>{f.name}</td><td className="num">{f.named} of {f.planted}</td></tr>)}</tbody></table>)}</div>
+    <div className="prose"><h2>What this doesn&apos;t show</h2><ul><li>We thought of these mistakes and wrote the notes with them in mind. The test shows that the notes work. It doesn&apos;t show how many other mistakes exist.</li><li>Selfile can&apos;t catch a wrong fact. A wrong date goes on the papers as a wrong date.</li><li>The record shows what was on the screen and what was chosen. It can&apos;t show what the customer understood.</li><li>No lawyer and no working preparer has checked Selfile. We haven&apos;t read the Arizona code on legal document preparers, so nothing here claims to follow it.</li></ul>
+      <h2>The Spanish</h2><p>Spanish beside a question is the court&apos;s own. Our own Spanish sentences carry a star, because no named reader has checked them yet. The papers are filled in on the English forms.</p>
+      <p><Link prefetch={false} href="/contact">Tell us</Link> if you find a box we read wrong.</p></div></div></Site>;
+}
