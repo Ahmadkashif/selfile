@@ -27,7 +27,7 @@ Selfile, first version. Checked January 1, 2027. Port 5219.
 
 On January 1, 2027, from a clean copy after `npm ci`:
 
-- 136 unit and API tests pass. 20 browser runs pass (10 journeys, laptop and 360 px phone).
+- 142 unit and API tests pass, run again the same day after days and times were put on Arizona time. 20 browser runs pass (10 journeys, laptop and 360 px phone).
 - Lighthouse on a phone profile: home page performance 96, 97 and 95; How it works 98; How we tested it 99. Accessibility, best practices and search 100 on all three.
 - Home page: 246 KB before pictures.
 - `docker compose up --build` starts, answers its health check, opens the sample and prints a set.

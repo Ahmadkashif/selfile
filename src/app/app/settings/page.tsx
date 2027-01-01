@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { product } from "@config";
 import { Do, InviteForm, RenameForm } from "@/client/account-forms";
-import { longDay as long } from "@/site/day";
+import { arizonaDay, longDay as long } from "@/site/day";
 import { db } from "@/server/db";
 import { env } from "@/server/env";
 import { pageWorkspace } from "@/server/page";
@@ -46,7 +46,7 @@ export default async function Page() {
 
       <section className="panel" aria-labelledby="plan">
         <h2 id="plan">Plan</h2>
-        <p>{s.plan.name}{s.state === "trial" && s.billing && ` until ${long(s.trialEndsAt.slice(0, 10))}`}{s.state === "ended" && ", ended"}</p>
+        <p>{s.plan.name}{s.state === "trial" && s.billing && ` until ${long(arizonaDay(s.trialEndsAt))}`}{s.state === "ended" && ", ended"}</p>
         <ul>{usage(ws.id).map((u) => <li key={u.name}>{({ storageMb: "Files, MB", members: "People", "open jobs": "Open jobs" })[u.name] ?? u.name}: {Math.ceil(u.used)} of {u.max}</li>)}</ul>
         {!s.billing && <p>Payments are not switched on yet. The free trial goes on until they are.</p>}
         {owner && s.billing && (s.state === "paid"
