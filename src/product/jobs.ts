@@ -7,6 +7,7 @@ import { Oops } from "../server/errors.ts";
 import { readFile } from "../server/files.ts";
 import { scoped } from "../server/scoped.ts";
 import { fillPdf } from "./pdf.ts";
+import { arizonaDay } from "../site/day.ts";
 
 export type Job = { id: string; workspace_id: string; name: string; lang: Lang; code_hash: string | null; tries: number; closed_at: string | null; created_at: string; updated_at: string };
 export type CourtForm = { id: string; form: FormId; sha256: string; file_id: string; practice: number; checked_at: string; checked_by: string };
@@ -55,7 +56,7 @@ export type View = {
   readback: { by: string; at: string } | null;
   ready: boolean; practice: boolean; broken: number | null; counts: { asked: number; answered: number; unknown: number };
 };
-export const today = () => new Date().toISOString().slice(0, 10);
+export const today = () => arizonaDay(new Date());
 
 export function formsOf(workspaceId: string): FormState[] {
   const have = new Map(scoped(workspaceId).list<CourtForm>("court_form").map((f) => [f.form, f]));
